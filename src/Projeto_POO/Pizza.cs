@@ -1,69 +1,81 @@
 ﻿using System;
 
 
-namespace XulambsFoods {    
-    public class Pizza {
-
-        /// <summary>
-        /// Lembre-se:
-        // ENTENDER O PROBLEMA!!!
-        //Regra 0 -- não entre em pânico
-        //Regra 1 -- não viaje
-        /// </summary>
-        /// 
+namespace XulambsFoods
+{
+    public class Pizza
+    {
         #region atributos
-        int _maxIngredientes;
-        double _precoBase;
-        int _quantIngredientes;
-        double _valorPorAdicional;
-        string _descricao;
+
+        private const int MAX_INGREDIENTES = 8;
+        private const double PRECO_BASE = 29d;
+        private const double VALOR_POR_ADICIONAL = 5d;
+
+        private int _quantIngredientes;
+        private string _descricao;
+
         #endregion
 
         #region construtores
-        public Pizza() {
+
+        public Pizza()
+        {
             _descricao = "Pizza";
-            _maxIngredientes = 8;
-            _precoBase = 29d;
             _quantIngredientes = 0;
-            _valorPorAdicional = 5d;
         }
 
-        public Pizza(int adicionais) {
-        
+        public Pizza(int adicionais)
+        {
+            _descricao = "Pizza";
+            _quantIngredientes = 0;
+
+            AdicionarIngredientes(adicionais);
         }
+
         #endregion
 
         #region métodos privados
-        private double ValorAdicionais() {
-                
+
+        private double ValorAdicionais()
+        {
+            return _quantIngredientes * VALOR_POR_ADICIONAL;
         }
 
-        private void ModificarDescricao() {
+        private void ModificarDescricao()
+        {
             _descricao = $"Pizza com {_quantIngredientes} adicionais";
         }
 
-        private bool PodeAdicionar(int quantos) {
-                
+        private bool PodeAdicionar(int quantos)
+        {
+            return _quantIngredientes + quantos <= MAX_INGREDIENTES;
         }
+
         #endregion
 
         #region métodos públicos
-        public double CalcularValorFinal() {
-            return _precoBase + ValorAdicionais();
+
+        public double CalcularValorFinal()
+        {
+            return PRECO_BASE + ValorAdicionais();
         }
 
-        public int AdicionarIngredientes(int quantos) {
-            if (PodeAdicionar(quantos)) {
+        public int AdicionarIngredientes(int quantos)
+        {
+            if (PodeAdicionar(quantos))
+            {
                 _quantIngredientes = _quantIngredientes + quantos;
                 ModificarDescricao();
             }
+
             return _quantIngredientes;
         }
 
-        public string GerarCupom() {
-                
+        public string GerarCupom()
+        {
+            return $"{_descricao} - R$ {CalcularValorFinal():F2}";
         }
-        #endregion
 
+        #endregion
     }
 }
